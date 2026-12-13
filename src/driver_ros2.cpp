@@ -401,7 +401,7 @@ void DriverROS2::configureWrapper(const std::string & name)
   std::string tOutMode;
   this->get_parameter_or("trigger_out_mode", tOutMode, std::string("disabled"));
   int64_t tOutPeriod;
-  this->get_parameter_or("trigger_out_period", tOutPeriod, 100000L);  // trigger out period in usec
+  this->get_parameter_or("trigger_out_period", tOutPeriod, static_cast<int64_t>(100000));  // trigger out period in usec
   double tOutCycle;
   this->get_parameter_or("trigger_duty_cycle", tOutCycle, 0.5);  // fraction of cycle trigger HIGH
   if (tOutMode != "disabled") {
